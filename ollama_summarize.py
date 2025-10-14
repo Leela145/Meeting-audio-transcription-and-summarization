@@ -24,8 +24,9 @@ def summarize_transcript(transcript_file="the_audio_whisper.txt", output_file="m
         "Meeting Transcript:\n\n" + transcript
     )
 
-    # Run Ollama chat with your local model (e.g., llama3)
-    response = ollama.chat(model='llama3', messages=[
+    # Run Ollama chat with smaller model for lower memory usage
+    # Using llama3.2:1b (1.3GB) instead of llama3 (4.7GB)
+    response = ollama.chat(model='llama3.2:1b', messages=[
         {
             'role': 'user',
             'content': prompt,
