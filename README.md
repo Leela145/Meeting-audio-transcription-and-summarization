@@ -98,14 +98,27 @@ ollama --version
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-#### Pull Llama3 Model
+#### Pull Llama Model
+
+**For Low Memory Systems (< 4GB RAM) - Recommended:**
 ```powershell
-# This downloads the Llama3 model (~4.7GB)
+# This downloads the smaller Llama3.2 1B model (~1.3GB)
+ollama pull llama3.2:1b
+
+# Verify the model is available
+ollama list
+```
+
+**For Systems with 4GB+ RAM:**
+```powershell
+# This downloads the full Llama3 model (~4.7GB)
 ollama pull llama3
 
 # Verify the model is available
 ollama list
 ```
+
+**Note:** The project is configured to use `llama3.2:1b` by default for better compatibility with lower-spec systems.
 
 ### Project Setup
 
@@ -431,8 +444,21 @@ ollama list  # Verify installation
 ## 📊 Performance Notes
 
 ### Hardware Recommendations
+
+**With llama3.2:1b (Default - Lower Memory):**
 - **Minimum:** 
-  - 8GB RAM
+  - 2GB RAM available (1.3GB for model)
+  - Dual-core CPU
+  - 5GB free disk space
+  
+- **Recommended:**
+  - 4GB+ RAM
+  - Quad-core CPU
+  - SSD storage
+
+**With llama3 (Full Model - Better Quality):**
+- **Minimum:** 
+  - 8GB RAM available (4.7GB for model)
   - Dual-core CPU
   - 10GB free disk space
   
